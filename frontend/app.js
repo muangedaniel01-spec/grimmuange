@@ -61,3 +61,19 @@ addEventListener("resize", () => {
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
 });
+
+scene.add(new THREE.GridHelper(60, 40, "#4b45a8", "#2d2970"));
+
+const ray = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+renderer.domElement.addEventListener("pointermove", e => {
+  mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(city.children)[0];
+  controls.autoRotate = !hit;
+  if (hit) {
+    const { path, size } = hit.object.userData;
+    document.querySelector("#info").textContent = `${path} (${(size / 1024).toFixed(1)} KB)`;
+  }
+});
