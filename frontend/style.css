@@ -1,0 +1,8 @@
+body { margin: 0; overflow: hidden; background: #1b1840; color: #eae6ff; font-family: system-ui, sans-serif; }
+canvas { display: block; }
+form, #info { position: fixed; left: 16px; }
+form { top: 16px; display: flex; gap: 8px; }
+#info { bottom: 8px; }
+input, button { font: inherit; padding: 8px 12px; border: 0; border-radius: 6px; }
+input { width: min(320px, 55vw); }
+button { background: #ffb454; color: #1b1840; cursor: pointer; }
